@@ -22,6 +22,44 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/forgot-password"
+            element={
+              <Placeholder
+                title="Password Recovery"
+                description="Reset your password and regain access to your account"
+              />
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <Placeholder
+                title="Terms of Service"
+                description="Our terms and conditions for using FinanceTracker"
+              />
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <Placeholder
+                title="Privacy Policy"
+                description="How we protect and handle your personal data"
+              />
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <Placeholder
+                title="Dashboard"
+                description="Your personal finance dashboard with insights and analytics"
+              />
+            }
+          />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
