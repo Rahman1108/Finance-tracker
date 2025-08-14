@@ -1,5 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { TrendingUp, ArrowLeft, Construction } from "lucide-react";
 
@@ -18,9 +24,11 @@ export default function Placeholder({ title, description }: PlaceholderProps) {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-slate-800">FinanceTracker</span>
+            <span className="text-xl font-bold text-slate-800">
+              FinanceTracker
+            </span>
           </Link>
-          
+
           <div className="flex items-center gap-4">
             <Link to="/login">
               <Button variant="ghost" className="text-slate-600">
@@ -48,12 +56,13 @@ export default function Placeholder({ title, description }: PlaceholderProps) {
               {description}
             </CardDescription>
           </CardHeader>
-          
+
           <CardContent className="text-center space-y-4">
             <p className="text-slate-600">
-              This page is currently under development. Continue prompting to have us build out the content for this page!
+              This page is currently under development. Continue prompting to
+              have us build out the content for this page!
             </p>
-            
+
             <div className="flex flex-col gap-3">
               <Link to="/">
                 <Button variant="outline" className="w-full">

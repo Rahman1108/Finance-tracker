@@ -1,5 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -15,7 +21,7 @@ export default function Register() {
     email: "",
     password: "",
     confirmPassword: "",
-    agreeToTerms: false
+    agreeToTerms: false,
   });
 
   const [passwordValidation, setPasswordValidation] = useState({
@@ -23,7 +29,7 @@ export default function Register() {
     uppercase: false,
     lowercase: false,
     number: false,
-    special: false
+    special: false,
   });
 
   const [passwordsMatch, setPasswordsMatch] = useState(true);
@@ -35,7 +41,7 @@ export default function Register() {
       uppercase: /[A-Z]/.test(password),
       lowercase: /[a-z]/.test(password),
       number: /\d/.test(password),
-      special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+      special: /[!@#$%^&*(),.?":{}|<>]/.test(password),
     });
   }, [formData.password]);
 
@@ -47,7 +53,7 @@ export default function Register() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!passwordsMatch) {
       alert("Passwords don't match");
       return;
@@ -70,19 +76,18 @@ export default function Register() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
-  const ValidationIcon = ({ isValid }: { isValid: boolean }) => (
+  const ValidationIcon = ({ isValid }: { isValid: boolean }) =>
     isValid ? (
       <Check className="w-4 h-4 text-green-600" />
     ) : (
       <X className="w-4 h-4 text-red-500" />
-    )
-  );
+    );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 flex items-center justify-center px-6 py-8">
@@ -93,11 +98,17 @@ export default function Register() {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-slate-800">FinanceTracker</span>
+            <span className="text-xl font-bold text-slate-800">
+              FinanceTracker
+            </span>
           </Link>
-          
-          <h1 className="text-3xl font-bold text-slate-800 mb-2">Create Account</h1>
-          <p className="text-slate-600">Start your journey to financial freedom</p>
+
+          <h1 className="text-3xl font-bold text-slate-800 mb-2">
+            Create Account
+          </h1>
+          <p className="text-slate-600">
+            Start your journey to financial freedom
+          </p>
         </div>
 
         {/* Registration Card */}
@@ -108,7 +119,7 @@ export default function Register() {
               Create your account to get started
             </CardDescription>
           </CardHeader>
-          
+
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
@@ -138,7 +149,7 @@ export default function Register() {
                   className="h-11"
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
@@ -157,42 +168,82 @@ export default function Register() {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
-                
+
                 {/* Password Requirements */}
                 {formData.password && (
                   <div className="mt-2 p-3 bg-slate-50 rounded-lg space-y-1">
-                    <p className="text-xs font-medium text-slate-700 mb-2">Password Requirements:</p>
+                    <p className="text-xs font-medium text-slate-700 mb-2">
+                      Password Requirements:
+                    </p>
                     <div className="grid grid-cols-1 gap-1 text-xs">
                       <div className="flex items-center gap-2">
                         <ValidationIcon isValid={passwordValidation.length} />
-                        <span className={passwordValidation.length ? "text-green-600" : "text-red-500"}>
+                        <span
+                          className={
+                            passwordValidation.length
+                              ? "text-green-600"
+                              : "text-red-500"
+                          }
+                        >
                           At least 8 characters
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <ValidationIcon isValid={passwordValidation.uppercase} />
-                        <span className={passwordValidation.uppercase ? "text-green-600" : "text-red-500"}>
+                        <ValidationIcon
+                          isValid={passwordValidation.uppercase}
+                        />
+                        <span
+                          className={
+                            passwordValidation.uppercase
+                              ? "text-green-600"
+                              : "text-red-500"
+                          }
+                        >
                           One uppercase letter
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <ValidationIcon isValid={passwordValidation.lowercase} />
-                        <span className={passwordValidation.lowercase ? "text-green-600" : "text-red-500"}>
+                        <ValidationIcon
+                          isValid={passwordValidation.lowercase}
+                        />
+                        <span
+                          className={
+                            passwordValidation.lowercase
+                              ? "text-green-600"
+                              : "text-red-500"
+                          }
+                        >
                           One lowercase letter
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <ValidationIcon isValid={passwordValidation.number} />
-                        <span className={passwordValidation.number ? "text-green-600" : "text-red-500"}>
+                        <span
+                          className={
+                            passwordValidation.number
+                              ? "text-green-600"
+                              : "text-red-500"
+                          }
+                        >
                           One number
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <ValidationIcon isValid={passwordValidation.special} />
-                        <span className={passwordValidation.special ? "text-green-600" : "text-red-500"}>
+                        <span
+                          className={
+                            passwordValidation.special
+                              ? "text-green-600"
+                              : "text-red-500"
+                          }
+                        >
                           One special character
                         </span>
                       </div>
@@ -213,8 +264,8 @@ export default function Register() {
                     onChange={handleChange}
                     required
                     className={`h-11 pr-10 ${
-                      formData.confirmPassword && !passwordsMatch 
-                        ? "border-red-500 focus:border-red-500" 
+                      formData.confirmPassword && !passwordsMatch
+                        ? "border-red-500 focus:border-red-500"
                         : ""
                     }`}
                   />
@@ -223,11 +274,17 @@ export default function Register() {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                   >
-                    {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showConfirmPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
                 {formData.confirmPassword && !passwordsMatch && (
-                  <p className="text-xs text-red-500 mt-1">Passwords don't match</p>
+                  <p className="text-xs text-red-500 mt-1">
+                    Passwords don't match
+                  </p>
                 )}
               </div>
 
@@ -236,30 +293,43 @@ export default function Register() {
                   id="agreeToTerms"
                   name="agreeToTerms"
                   checked={formData.agreeToTerms}
-                  onCheckedChange={(checked) => 
-                    setFormData(prev => ({ ...prev, agreeToTerms: checked as boolean }))
+                  onCheckedChange={(checked) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      agreeToTerms: checked as boolean,
+                    }))
                   }
                   className="mt-1"
                 />
-                <Label 
-                  htmlFor="agreeToTerms" 
+                <Label
+                  htmlFor="agreeToTerms"
                   className="text-sm font-normal cursor-pointer leading-relaxed"
                 >
                   I agree to the{" "}
-                  <Link to="/terms" className="text-blue-600 hover:text-blue-700">
+                  <Link
+                    to="/terms"
+                    className="text-blue-600 hover:text-blue-700"
+                  >
                     Terms of Service
-                  </Link>
-                  {" "}and{" "}
-                  <Link to="/privacy" className="text-blue-600 hover:text-blue-700">
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/privacy"
+                    className="text-blue-600 hover:text-blue-700"
+                  >
                     Privacy Policy
                   </Link>
                 </Label>
               </div>
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full h-11 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-                disabled={!formData.agreeToTerms || !passwordsMatch || !Object.values(passwordValidation).every(Boolean)}
+                disabled={
+                  !formData.agreeToTerms ||
+                  !passwordsMatch ||
+                  !Object.values(passwordValidation).every(Boolean)
+                }
               >
                 Create Account
               </Button>
@@ -268,8 +338,8 @@ export default function Register() {
             <div className="mt-6 text-center">
               <p className="text-sm text-slate-600">
                 Already have an account?{" "}
-                <Link 
-                  to="/login" 
+                <Link
+                  to="/login"
                   className="text-blue-600 hover:text-blue-700 font-medium"
                 >
                   Sign in

@@ -1,17 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { 
-  TrendingUp, 
-  PieChart, 
-  BarChart3, 
-  Shield, 
-  Smartphone, 
+import {
+  TrendingUp,
+  PieChart,
+  BarChart3,
+  Shield,
+  Smartphone,
   Zap,
   DollarSign,
   TrendingDown,
   Target,
-  Calendar
+  Calendar,
 } from "lucide-react";
 
 export default function Index() {
@@ -24,9 +24,11 @@ export default function Index() {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-slate-800">FinanceTracker</span>
+            <span className="text-xl font-bold text-slate-800">
+              FinanceTracker
+            </span>
           </div>
-          
+
           <div className="flex items-center gap-4">
             <Link to="/login">
               <Button variant="ghost" className="text-slate-600">
@@ -48,23 +50,32 @@ export default function Index() {
           <h1 className="text-5xl md:text-6xl font-bold text-slate-800 mb-6">
             Master Your
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              {" "}Financial{" "}
+              {" "}
+              Financial{" "}
             </span>
             Future
           </h1>
-          
+
           <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Track daily income and expenses, analyze spending patterns, and gain powerful insights 
-            with beautiful charts and comprehensive monthly reports.
+            Track daily income and expenses, analyze spending patterns, and gain
+            powerful insights with beautiful charts and comprehensive monthly
+            reports.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
             <Link to="/register">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 px-8 py-3 text-lg">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 px-8 py-3 text-lg"
+              >
                 Start Tracking Free
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="px-8 py-3 text-lg border-slate-300">
+            <Button
+              size="lg"
+              variant="outline"
+              className="px-8 py-3 text-lg border-slate-300"
+            >
               Watch Demo
             </Button>
           </div>
@@ -77,24 +88,36 @@ export default function Index() {
                   <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <TrendingUp className="w-8 h-8 text-green-600" />
                   </div>
-                  <h3 className="font-semibold text-slate-800 mb-2">Income Tracking</h3>
-                  <p className="text-slate-600 text-sm">Monitor all revenue sources</p>
+                  <h3 className="font-semibold text-slate-800 mb-2">
+                    Income Tracking
+                  </h3>
+                  <p className="text-slate-600 text-sm">
+                    Monitor all revenue sources
+                  </p>
                 </div>
-                
+
                 <div className="text-center">
                   <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <TrendingDown className="w-8 h-8 text-red-600" />
                   </div>
-                  <h3 className="font-semibold text-slate-800 mb-2">Expense Analysis</h3>
-                  <p className="text-slate-600 text-sm">Categorize and control spending</p>
+                  <h3 className="font-semibold text-slate-800 mb-2">
+                    Expense Analysis
+                  </h3>
+                  <p className="text-slate-600 text-sm">
+                    Categorize and control spending
+                  </p>
                 </div>
-                
+
                 <div className="text-center">
                   <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <PieChart className="w-8 h-8 text-blue-600" />
                   </div>
-                  <h3 className="font-semibold text-slate-800 mb-2">Visual Reports</h3>
-                  <p className="text-slate-600 text-sm">Beautiful charts and insights</p>
+                  <h3 className="font-semibold text-slate-800 mb-2">
+                    Visual Reports
+                  </h3>
+                  <p className="text-slate-600 text-sm">
+                    Beautiful charts and insights
+                  </p>
                 </div>
               </div>
             </div>
@@ -110,7 +133,8 @@ export default function Index() {
               Everything You Need to Manage Money
             </h2>
             <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              Powerful features designed to give you complete control over your financial life
+              Powerful features designed to give you complete control over your
+              financial life
             </p>
           </div>
 
@@ -119,9 +143,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mb-4">
                 <DollarSign className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Smart Categorization</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Smart Categorization
+              </h3>
               <p className="text-slate-600">
-                Automatically categorize transactions into Profit, Loss, Charges, and Gains for better organization.
+                Automatically categorize transactions into Profit, Loss,
+                Charges, and Gains for better organization.
               </p>
             </Card>
 
@@ -129,9 +156,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center mb-4">
                 <BarChart3 className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Advanced Analytics</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Advanced Analytics
+              </h3>
               <p className="text-slate-600">
-                Get detailed monthly reports with trends, averages, and key performance indicators.
+                Get detailed monthly reports with trends, averages, and key
+                performance indicators.
               </p>
             </Card>
 
@@ -139,9 +169,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mb-4">
                 <PieChart className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Visual Insights</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Visual Insights
+              </h3>
               <p className="text-slate-600">
-                Interactive charts and graphs that make understanding your finances effortless.
+                Interactive charts and graphs that make understanding your
+                finances effortless.
               </p>
             </Card>
 
@@ -149,9 +182,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center mb-4">
                 <Calendar className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Daily Tracking</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Daily Tracking
+              </h3>
               <p className="text-slate-600">
-                Quick and easy daily entry system that takes seconds to log your financial activities.
+                Quick and easy daily entry system that takes seconds to log your
+                financial activities.
               </p>
             </Card>
 
@@ -159,9 +195,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-red-400 to-red-600 rounded-lg flex items-center justify-center mb-4">
                 <Shield className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Secure & Private</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Secure & Private
+              </h3>
               <p className="text-slate-600">
-                Bank-level security with encrypted data storage and secure authentication.
+                Bank-level security with encrypted data storage and secure
+                authentication.
               </p>
             </Card>
 
@@ -169,9 +208,12 @@ export default function Index() {
               <div className="w-12 h-12 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-lg flex items-center justify-center mb-4">
                 <Smartphone className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2">Mobile Ready</h3>
+              <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                Mobile Ready
+              </h3>
               <p className="text-slate-600">
-                Responsive design that works perfectly on all devices, from desktop to mobile.
+                Responsive design that works perfectly on all devices, from
+                desktop to mobile.
               </p>
             </Card>
           </div>
@@ -181,8 +223,10 @@ export default function Index() {
       {/* Stats Section */}
       <section className="px-6 py-16 bg-gradient-to-r from-blue-600 to-indigo-600">
         <div className="max-w-7xl mx-auto text-center text-white">
-          <h2 className="text-3xl font-bold mb-12">Join Thousands of Smart Savers</h2>
-          
+          <h2 className="text-3xl font-bold mb-12">
+            Join Thousands of Smart Savers
+          </h2>
+
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="text-4xl font-bold mb-2">$2.5M+</div>
@@ -211,11 +255,15 @@ export default function Index() {
             Ready to Take Control of Your Finances?
           </h2>
           <p className="text-xl text-slate-600 mb-8">
-            Start tracking your income and expenses today. No credit card required.
+            Start tracking your income and expenses today. No credit card
+            required.
           </p>
-          
+
           <Link to="/register">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 px-8 py-4 text-lg">
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 px-8 py-4 text-lg"
+            >
               <Zap className="w-5 h-5 mr-2" />
               Get Started Now
             </Button>

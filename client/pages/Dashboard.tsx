@@ -1,20 +1,26 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Link, useLocation } from "react-router-dom";
-import { 
-  TrendingUp, 
-  Plus, 
-  BarChart3, 
-  PieChart, 
-  User, 
-  Settings, 
+import {
+  TrendingUp,
+  Plus,
+  BarChart3,
+  PieChart,
+  User,
+  Settings,
   LogOut,
   DollarSign,
   TrendingDown,
   Calendar,
   Target,
   Menu,
-  X
+  X,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -32,23 +38,31 @@ export default function Dashboard() {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const currentPage = navigation.find(item => item.href === location.pathname) || navigation[0];
+  const currentPage =
+    navigation.find((item) => item.href === location.pathname) || navigation[0];
 
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Mobile sidebar */}
-      <div className={`fixed inset-0 z-50 lg:hidden ${sidebarOpen ? 'block' : 'hidden'}`}>
-        <div className="fixed inset-0 bg-black/20" onClick={() => setSidebarOpen(false)} />
+      <div
+        className={`fixed inset-0 z-50 lg:hidden ${sidebarOpen ? "block" : "hidden"}`}
+      >
+        <div
+          className="fixed inset-0 bg-black/20"
+          onClick={() => setSidebarOpen(false)}
+        />
         <div className="fixed left-0 top-0 h-full w-64 bg-white shadow-xl">
           <div className="flex items-center justify-between p-4 border-b">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
                 <TrendingUp className="w-5 h-5 text-white" />
               </div>
-              <span className="text-lg font-bold text-slate-800">FinanceTracker</span>
+              <span className="text-lg font-bold text-slate-800">
+                FinanceTracker
+              </span>
             </div>
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="icon"
               onClick={() => setSidebarOpen(false)}
             >
@@ -77,7 +91,10 @@ export default function Dashboard() {
             })}
           </nav>
           <div className="absolute bottom-4 left-4 right-4">
-            <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50">
+            <Button
+              variant="ghost"
+              className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50"
+            >
               <LogOut className="w-5 h-5 mr-3" />
               Logout
             </Button>
@@ -92,9 +109,11 @@ export default function Dashboard() {
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg font-bold text-slate-800">FinanceTracker</span>
+            <span className="text-lg font-bold text-slate-800">
+              FinanceTracker
+            </span>
           </div>
-          
+
           <nav className="flex-1 p-4 space-y-2">
             {navigation.map((item) => {
               const Icon = item.icon;
@@ -117,7 +136,10 @@ export default function Dashboard() {
           </nav>
 
           <div className="p-4 border-t">
-            <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50">
+            <Button
+              variant="ghost"
+              className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50"
+            >
               <LogOut className="w-5 h-5 mr-3" />
               Logout
             </Button>
@@ -140,11 +162,15 @@ export default function Dashboard() {
                 <Menu className="w-5 h-5" />
               </Button>
               <div>
-                <h1 className="text-xl font-semibold text-slate-800">{currentPage.name}</h1>
-                <p className="text-sm text-slate-600">Welcome back! Here's your financial overview.</p>
+                <h1 className="text-xl font-semibold text-slate-800">
+                  {currentPage.name}
+                </h1>
+                <p className="text-sm text-slate-600">
+                  Welcome back! Here's your financial overview.
+                </p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-3">
               <Link to="/dashboard/add">
                 <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
@@ -162,7 +188,9 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Income</CardTitle>
+                <CardTitle className="text-sm font-medium">
+                  Total Income
+                </CardTitle>
                 <DollarSign className="h-4 w-4 text-green-600" />
               </CardHeader>
               <CardContent>
@@ -172,10 +200,12 @@ export default function Dashboard() {
                 </p>
               </CardContent>
             </Card>
-            
+
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Expenses</CardTitle>
+                <CardTitle className="text-sm font-medium">
+                  Total Expenses
+                </CardTitle>
                 <TrendingDown className="h-4 w-4 text-red-600" />
               </CardHeader>
               <CardContent>
@@ -185,10 +215,12 @@ export default function Dashboard() {
                 </p>
               </CardContent>
             </Card>
-            
+
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Net Savings</CardTitle>
+                <CardTitle className="text-sm font-medium">
+                  Net Savings
+                </CardTitle>
                 <TrendingUp className="h-4 w-4 text-blue-600" />
               </CardHeader>
               <CardContent>
@@ -198,10 +230,12 @@ export default function Dashboard() {
                 </p>
               </CardContent>
             </Card>
-            
+
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Daily Average</CardTitle>
+                <CardTitle className="text-sm font-medium">
+                  Daily Average
+                </CardTitle>
                 <Calendar className="h-4 w-4 text-purple-600" />
               </CardHeader>
               <CardContent>
@@ -218,30 +252,68 @@ export default function Dashboard() {
             <Card>
               <CardHeader>
                 <CardTitle>Recent Transactions</CardTitle>
-                <CardDescription>Your latest financial activities</CardDescription>
+                <CardDescription>
+                  Your latest financial activities
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {[
-                    { type: "income", amount: 450, description: "Freelance project", date: "Today" },
-                    { type: "expense", amount: 85, description: "Groceries", date: "Yesterday" },
-                    { type: "income", amount: 1200, description: "Salary", date: "2 days ago" },
-                    { type: "expense", amount: 25, description: "Coffee", date: "3 days ago" },
+                    {
+                      type: "income",
+                      amount: 450,
+                      description: "Freelance project",
+                      date: "Today",
+                    },
+                    {
+                      type: "expense",
+                      amount: 85,
+                      description: "Groceries",
+                      date: "Yesterday",
+                    },
+                    {
+                      type: "income",
+                      amount: 1200,
+                      description: "Salary",
+                      date: "2 days ago",
+                    },
+                    {
+                      type: "expense",
+                      amount: 25,
+                      description: "Coffee",
+                      date: "3 days ago",
+                    },
                   ].map((transaction, index) => (
-                    <div key={index} className="flex items-center justify-between py-2">
+                    <div
+                      key={index}
+                      className="flex items-center justify-between py-2"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className={`w-2 h-2 rounded-full ${
-                          transaction.type === 'income' ? 'bg-green-500' : 'bg-red-500'
-                        }`} />
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            transaction.type === "income"
+                              ? "bg-green-500"
+                              : "bg-red-500"
+                          }`}
+                        />
                         <div>
-                          <p className="font-medium text-slate-800">{transaction.description}</p>
-                          <p className="text-sm text-slate-500">{transaction.date}</p>
+                          <p className="font-medium text-slate-800">
+                            {transaction.description}
+                          </p>
+                          <p className="text-sm text-slate-500">
+                            {transaction.date}
+                          </p>
                         </div>
                       </div>
-                      <div className={`font-semibold ${
-                        transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
-                      }`}>
-                        {transaction.type === 'income' ? '+' : '-'}${transaction.amount}
+                      <div
+                        className={`font-semibold ${
+                          transaction.type === "income"
+                            ? "text-green-600"
+                            : "text-red-600"
+                        }`}
+                      >
+                        {transaction.type === "income" ? "+" : "-"}$
+                        {transaction.amount}
                       </div>
                     </div>
                   ))}
@@ -259,7 +331,9 @@ export default function Dashboard() {
                   <div className="text-center">
                     <BarChart3 className="w-12 h-12 mx-auto mb-4 text-slate-400" />
                     <p>Chart visualization coming soon</p>
-                    <p className="text-sm">Continue prompting to add interactive charts</p>
+                    <p className="text-sm">
+                      Continue prompting to add interactive charts
+                    </p>
                   </div>
                 </div>
               </CardContent>
