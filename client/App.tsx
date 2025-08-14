@@ -52,12 +52,13 @@ const App = () => (
               />
             }
           />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route
-            path="/dashboard"
+            path="/dashboard/*"
             element={
               <Placeholder
-                title="Dashboard"
-                description="Your personal finance dashboard with insights and analytics"
+                title="Dashboard Feature"
+                description="This dashboard feature is under development"
               />
             }
           />
